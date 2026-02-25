@@ -2,6 +2,7 @@ import { Consulta } from "./interfaces/consulta";
 import { Medico } from "./interfaces/medico";
 import { Especialidade } from "./types/especialidade";
 import { Paciente } from "./types/paciente";
+import { StatusConsulta } from "./types/statusConsulta";
 
 const cardiologia: Especialidade = {
     id: 1,
@@ -85,3 +86,19 @@ const consulta1 = criarConsulta(
 const consultaConfirmada = confirmarConsulta(consulta1);
 console.log("CONSULTA CONFIRMADA");
 console.log(exibirConsulta(consultaConfirmada));
+
+
+function listarConsultaPorStatus(
+    consultas: Consulta[],
+    status: StatusConsulta
+): Consulta[] {
+    return consultas.filter((consulta) => consulta.status === status);
+}
+
+function listarConsultasFuturas(
+    consultas: Consulta[]
+): Consulta[] {
+    const agora = new Date();
+
+    return consultas.filter((consulta) => consulta.data > agora);
+}
