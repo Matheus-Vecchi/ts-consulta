@@ -82,3 +82,6 @@ const consulta1 = criarConsulta(
     350
 );
 
+const consultaConfirmada = confirmarConsulta(consulta1);
+console.log("CONSULTA CONFIRMADA");
+console.log(exibirConsulta(consultaConfirmada));
