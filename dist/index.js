@@ -53,4 +53,54 @@ const consulta1 = criarConsulta(1, medico1, paciente1, new Date(), 350);
 const consultaConfirmada = confirmarConsulta(consulta1);
 console.log("CONSULTA CONFIRMADA");
 console.log(exibirConsulta(consultaConfirmada));
+function listarConsultaPorStatus(consultas, status) {
+    return consultas.filter((consulta) => consulta.status === status);
+}
+function listarConsultasFuturas(consultas) {
+    const agora = new Date();
+    return consultas.filter((consulta) => consulta.data > agora);
+}
+const consultas = [
+    {
+        id: 1,
+        medico: medico1,
+        paciente: paciente1,
+        data: new Date("2026-03-10"),
+        valor: 300,
+        status: "agendada"
+    },
+    {
+        id: 2,
+        medico: medico1,
+        paciente: paciente1,
+        data: new Date("2026-03-12"),
+        valor: 250,
+        status: "cancelada"
+    },
+    {
+        id: 3,
+        medico: medico1,
+        paciente: paciente1,
+        data: new Date("2026-02-01"),
+        valor: 300,
+        status: "realizada"
+    }
+];
+function calcularFaturamento(consultas) {
+    return consultas
+        .filter((consulta) => consulta.status === "realizada")
+        .reduce((total, consulta) => total + consulta.valor, 0);
+}
+const consultaConfirmada1 = confirmarConsulta(consultas[0]);
+console.log("CONSULTA 121 CONFIRMADA");
+console.log(exibirConsulta(consultaConfirmada1));
+const consultaCancelada = cancelarConsulta(consultas[1]);
+console.log("=== CONSULTA CANCELADA ===");
+console.log(consultaCancelada ? exibirConsulta(consultaCancelada) : "Não é possível cancelar consulta realizada");
+const consultasRealizadas = listarConsultaPorStatus(consultas, "realizada");
+console.log("=== CONSULTAS REALIZADAS ===");
+consultasRealizadas.forEach((c) => console.log(exibirConsulta(c)));
+const faturamento = calcularFaturamento(consultas);
+console.log("=== FATURAMENTO ===");
+console.log(faturamento.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
 export {};
